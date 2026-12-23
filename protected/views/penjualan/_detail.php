@@ -58,6 +58,9 @@
                 'headerHtmlOptions' => ['class' => 'rata-kanan show-for-medium-up'],
                 'htmlOptions' => ['class' => 'rata-kanan'],
                 'value' => function ($data) {
+                    if ($data->qty <= 0) {
+                        return '';
+                    }
                     $text = '';
                     $barisPertama = true;
                     $inv = $data->simulasiHPP;
