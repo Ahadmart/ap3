@@ -195,7 +195,7 @@ class PenjualanDetail extends CActiveRecord
             $qtyTotal += $layer['qtyTerpakai'];
             $subTotal += $layer['hargaBeli'] * $layer['qtyTerpakai'];
         }
-        $hpp['avg'] = $subTotal / $qtyTotal;
+        $hpp['avg'] = $qtyTotal > 0 ? $subTotal / $qtyTotal : 0;
         return $hpp;
     }
 
