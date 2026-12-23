@@ -181,6 +181,7 @@ class PenjualanDetail extends CActiveRecord
     public function getSimulasiHPP()
     {
         $inventoryTerpakai = InventoryBalance::model()->simulasiJual($this->barang_id, $this->qty);
+        Yii::log('Inventory Terpakai: ' . print_r($inventoryTerpakai, true));
         Yii::log('Simulasi HPP: ' . $this->barang_id . ' qty: ' . $this->qty);
         $hpp = [];
         $qtyTotal = 0;
